@@ -1,0 +1,6 @@
+passar copia da pasta de estudos para o de estudos do GitHub.
+
+dar esses comandos no terminal
+git add .
+git commit -m "Adiciona projetos de estudo"
+git push
