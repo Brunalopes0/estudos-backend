@@ -29,6 +29,18 @@ server.get("/escolas", async (req, res) => {
     }
 })
 
+server.get('/escolas/turmas/alunos', async (req, res) => {
+    try {
+        const [resultado] = await banco.query(
+            "SELECT TurmasEscola.nome as Escola, turma.nome_turma as turma, alunos.nome FROM alunos INNER JOIN turma ON alunos.id_turma = turma.id INNER JOIN TurmasEscola on turma.id_escola = TurmasEscola.id"
+        )
+        res.send(resultado)
+    } catch (error) {
+        console.error(error)
+        return res.send("Erro ao consultar os dados.")
+    }
+})
+
 server.delete("/escolas/:id", async (req, res) => {
     try {
         const { id } = req.params as { id: string };

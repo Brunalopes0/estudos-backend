@@ -10,5 +10,6 @@ export const banco = mysql.createPool({
     database : process.env.DB_DATABASE,
     port: process.env.DB_PORT ? Number(process.env.DB_PORT) : undefined,
     waitForConnections: true,
-    connectionLimit: 10
+    connectionLimit: 10,
+    allowPublicKeyRetrieval: true, // Adicione esta linha
 })
