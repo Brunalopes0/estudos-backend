@@ -1,7 +1,13 @@
 import { banco } from '../database';
 import { server } from '../server';
+import { body_schemas } from './schemas/escola_schemas';
+import { params_schemas } from './schemas/escola_schemas';
 
-server.post("/", async (req, res) => {
+server.post("/", {
+    schema: {
+        body: body_schemas
+    }
+}, async (req, res) => {
     try {
         const { nome } = req.body as { nome: string };
 
@@ -25,7 +31,7 @@ server.get("/escolas", async (req, res) => {
         res.send(resultado)
     } catch (error) {
         console.error(error)
-        return res.send("Erro ao mostrar os dados" )
+        return res.send("Erro ao mostrar os dados")
     }
 })
 
@@ -41,7 +47,11 @@ server.get('/escolas/turmas/alunos', async (req, res) => {
     }
 })
 
-server.delete("/escolas/:id", async (req, res) => {
+server.delete("/escolas/:id", {
+    schema: {
+        params: params_schemas
+    }
+}, async (req, res) => {
     try {
         const { id } = req.params as { id: string };
 
@@ -57,10 +67,15 @@ server.delete("/escolas/:id", async (req, res) => {
     }
 })
 
-server.put("/escolas/:id/:nome", async (req, res) => {
+server.put("/escolas/:id", {
+    schema: {
+        body: body_schemas,
+        params: params_schemas
+    }
+}, async (req, res) => {
     try {
         const { id } = req.params as { id: string }
-        const { nome } = req.params as { nome: string }
+        const { nome } = req.body as { nome: string }
 
         const [resultado] = await banco.query(
             "UPDATE TurmasEscola set nome = ? where id = ? ",

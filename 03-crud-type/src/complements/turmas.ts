@@ -1,11 +1,17 @@
 import { server } from "../server";
 import { banco } from "../database";
+import { body_schemas } from "./schemas/turmas_schemas";
+import { params_schemas } from "./schemas/turmas_schemas";
+import { body_update_schemas } from "./schemas/turmas_schemas";
 
-server.post('/turmas', async (req, res) => {
+server.post('/turmas', {
+    schema:{
+        body: body_schemas
+    }
+},async (req, res) => {
     try {
-        const { id_escola } = req.body as { id_escola: string }
+        const { id_escola } = req.body as { id_escola: number }
         const { nome_turma } = req.body as { nome_turma: string }
-        const num_id_escola = Number(id_escola)
 
         const [novos_dados] = await banco.query(
             "INSERT INTO turma (id_escola, nome_turma) VALUES (?,?)",
@@ -43,9 +49,14 @@ server.get("/turmas/alunos", async(req, res) => {
 })
 
 
-server.put('/turmas', async (req, res) => {
+server.put('/turmas/:id', {
+    schema: {
+        body: body_update_schemas, 
+        params: params_schemas
+    }
+},async (req, res) => {
     try {
-        const { id } = req.body as {id:string}
+        const { id } = req.params as {id:number}
         const { nome_turma } = req.body as {nome_turma : string}
 
         // const num_id = Number(id)
@@ -60,9 +71,13 @@ server.put('/turmas', async (req, res) => {
     }
 })
 
-server.delete('/turmas/:id', async (req, res) =>{
+server.delete('/turmas/:id', {
+    schema:{
+        params: params_schemas
+    }
+},async (req, res) =>{
     try {
-      const {id} = req.params as { id:string }
+      const {id} = req.params as { id:number }
       
       const [resultado] = await banco.query(
         "DELETE FROM turma where id = ?",
